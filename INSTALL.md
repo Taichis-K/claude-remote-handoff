@@ -413,8 +413,9 @@ cat .claude/hooks/claude-remote-handoff/VERSION
 claude plugin update claude-remote-handoff --scope <user|project|local|managed>
 ```
 
-- ⚠️ `--scope` の既定値は `user`。**省略すると別scopeの導入は更新されない**
-  （`local` / `project` で入れている場合に「更新したのに直らない」となる）。
+- ⚠️ `--scope` を省略したときの扱いは Claude Code の版で違う（現行は自動判定。古い版では `user` が既定で、
+  `local` / `project` で入れている場合に「更新したのに直らない」となった）。
+  自動判定に頼らず、§5-1で控えたscopeを指定すること。
   `local` / `project` の場合は**対象プロジェクトのルートで実行**すること
 - **反映にはClaude Codeの再起動が必要**（`claude plugin update` の仕様）
 - `hooks.json` はプラグイン側が持つため、`settings.local.json` の編集は不要
